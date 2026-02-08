@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shahi Daraba - Coming Soon</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;600;900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "shahi-cream": "#F5F2EB",
+              "shahi-black": "#1A1A1A",
+              "shahi-saffron": "#E05D3A",
+            },
+            fontFamily: {
+              serif: ['"Bodoni Moda"', "serif"],
+              sans: ['"Inter"', "sans-serif"],
+            },
+            letterSpacing: {
+              tightest: "-0.05em",
+              widest: "0.2em",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Animations */
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .animate-slide-up {
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+      }
+
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+
+      /* Custom Styles for large text */
+      .text-stroke-saffron {
+        -webkit-text-stroke: 2px #e05d3a;
+        color: transparent;
+      }
+
+      @media (max-width: 768px) {
+        .text-stroke-saffron {
+          -webkit-text-stroke: 1px #e05d3a;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="text-shahi-black font-sans antialiased overflow-hidden flex flex-col justify-between h-screen p-4 md:p-8 lg:p-12"
+  >
+    <!-- Top Bar -->
+    <header
+      class="w-full flex justify-center md:justify-start animate-slide-up relative z-10"
+    >
+      <div
+        class="text-xs md:text-sm font-bold tracking-widest uppercase border-b-2 border-shahi-black inline-block pb-1"
+      >
+        Est. 2026
+      </div>
+    </header>
+
+    <!-- Main Content Center -->
+    <main
+      class="flex-grow flex flex-col items-center justify-center text-center max-w-5xl mx-auto z-10 w-full"
+    >
+      <h2
+        class="text-shahi-saffron font-bold tracking-widest uppercase text-xs md:text-sm mb-3 md:mb-4 animate-slide-up delay-100"
+      >
+        Coming Soon
+      </h2>
+
+      <!-- Large Typography -->
+      <!-- <h1
+        class="font-serif text-[15vw] md:text-[12vw] font-black leading-[0.8] tracking-tightest mb-8 md:mb-12 animate-slide-up delay-200 select-none cursor-default"
+      >
+        SHAHI<br />
+        <span class="text-stroke-saffron">DARABA</span>
+      </h1> -->
+
+      <img
+        src="logo.jpg"
+        class="w-full max-w-[280px] sm:max-w-sm md:max-w-md lg:max-w-lg h-auto mb-4 md:mb-6 animate-slide-up delay-200"
+        alt="Shahi Daraba Logo"
+      />
+
+      <p
+        class="text-xs sm:text-sm md:text-base lg:text-lg text-gray-600 max-w-md leading-relaxed mb-6 md:mb-8 lg:mb-10 animate-slide-up delay-300 px-4"
+      >
+        An ancient recipe, reborn. Experience the velvet texture of India's most
+        guarded sweet secret.
+      </p>
+
+      <!-- Countdown Timer -->
+      <div
+        class="flex space-x-8 sm:space-x-12 md:space-x-16 lg:space-x-20 animate-slide-up delay-300"
+        id="countdown"
+      >
+        <div class="text-center group cursor-default">
+          <span
+            class="block font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-shahi-black group-hover:text-shahi-saffron transition-colors"
+            id="days"
+            >00</span
+          >
+          <span
+            class="text-[10px] md:text-xs uppercase tracking-widest text-gray-500 mt-1 md:mt-2 block"
+            >Days</span
+          >
+        </div>
+        <div class="text-center group cursor-default">
+          <span
+            class="block font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-shahi-black group-hover:text-shahi-saffron transition-colors"
+            id="hours"
+            >00</span
+          >
+          <span
+            class="text-[10px] md:text-xs uppercase tracking-widest text-gray-500 mt-1 md:mt-2 block"
+            >Hours</span
+          >
+        </div>
+        <div class="text-center group cursor-default">
+          <span
+            class="block font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-shahi-black group-hover:text-shahi-saffron transition-colors"
+            id="minutes"
+            >00</span
+          >
+          <span
+            class="text-[10px] md:text-xs uppercase tracking-widest text-gray-500 mt-1 md:mt-2 block"
+            >Mins</span
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer / Socials -->
+    <footer
+      class="w-full flex flex-col md:flex-row items-center justify-between animate-slide-up delay-300 space-y-4 md:space-y-0 relative z-10"
+    >
+      <span class="text-xs text-gray-400">© Shahi Daraba Pvt Ltd.</span>
+
+      <div class="flex items-center space-x-8">
+        <a
+          href="#"
+          class="text-gray-400 hover:text-shahi-saffron transition-colors text-lg"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a
+          href="#"
+          class="text-gray-400 hover:text-shahi-saffron transition-colors text-lg"
+          ><i class="fa-brands fa-twitter"></i
+        ></a>
+        <a
+          href="#"
+          class="text-gray-400 hover:text-shahi-saffron transition-colors text-lg"
+          ><i class="fa-brands fa-facebook-f"></i
+        ></a>
+      </div>
+    </footer>
+
+    <!-- JS for Countdown -->
+    <script>
+      const countDownDate = new Date();
+      countDownDate.setDate(countDownDate.getDate() + 30);
+
+      const updateCountdown = () => {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById("days").innerText =
+          days < 10 ? "0" + days : days;
+        document.getElementById("hours").innerText =
+          hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerText =
+          minutes < 10 ? "0" + minutes : minutes;
+      };
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+    </script>
+  </body>
+</html>
